@@ -1,0 +1,81 @@
+# Hangman in Python
+import random
+
+hangman_art = {0: ("   ",
+                                   "   ",
+                                   "   "),
+                             1: (" o ",
+                                   "   ",
+                                   "   "),
+                             2: (" o ",
+                                   " | ",
+                                   "   "),
+                             3: (" o ",
+                                   "/| ",
+                                   "   "),
+                             4: (" o ",
+                                  "/|\\",
+                                   "   "),
+                              5: (" o ",
+                                   "/|\\",
+                                   "/  "),
+                              6: (" o ",
+                                   "/|\\",
+                                   "/ \\")}
+
+words = ("invincible", "homelander", "alpha", "brainrot", "university", "avatar", "peaking", "sleeping", "space", "corporation", "Australia", "foreshadowing", "choreography", "brazil", "freedom", "ethereal", "switzerland", "paradise", "finance", "bloodorange", "sorcerer", "rio de janeiro", "carribean", "international", "dubai", "prisoners", "ironman", "12 angry men", "kangaroo", "koala", "beach", "confident", "charisma", "celebration", "brooklyn", "networking", "social media", "private", "motivation", "candy", "banana", "sunscreen", "lyrics", "jazz", "traveling", "aboriginal", "highschool", "spainish", "savior", "generation", "tennis", "studying", "artificial intelligence", "handwriting", "textbook", "superhuman", "productive", "discipline",  "reading", "history", "communicating", "paris", "brisbane", "melbourne", "perth", "adalaide", "tasmania", "college", "hobbies", "highlight", "texting", "germany", "thailand", "lao", "goat", "hawaii", "goldfish", "goose", "gorilla", "stream", "grasshopper", "formula", "exponential", "potential", "hamster", "asia", "hawk", "hedgehog", "bubblegum", "ocean", "hippopotamus", "hornet", "horse", "human", "hummingbird", "hyena", "cardio", "jacket", "walking", "prince", "royal", "jellyfish", "kangaroo", "kingfisher", "koala", "national", "friends", "pickleball", "support", "teenage", "lemur", "leopard", "articmonkey", "llama", "lobster", "locust", "niche", "007", "lyrebird", "magpie", "mallard", "billionaire", "millionaire", "dominance", "business", "market", "online", "mole", "mongoose", "monkey", "moose", "goose berry", "mouse", "football", "redemption", "intelligence", "money", "octopus", "japan", "flashbacks", "method", "ostrich", "otter", "owl", "authentic", "oyster", "panda", "panther", "parrot", "aggressive", "culture", "clownfish", "penguin", "gold", "pig", "pigeon", "polar-bear", "pony", "porcupine", "silver", "quail", "political", "aesthetic", "rabbit", "raccoon", "rail", "ram", "rat", "raven", "red-deer", "red-panda", "reindeer", "rhinoceros", "rook", "salamander", "salmon", "sand-dollar", "sandpiper", "sardine", "scorpion", "seahorse", "seal", "shark", "sheep", "passionate", "testosterone", "snail", "snake", "sparrow", "spider", "aware", "squid", "squirrel", "starling", "stingray", "attractive", "stork", "swallow", "swan", "achieve", "goals", "memories", "tiger", "toad", "trout", "turkey", "turtle", "viper", "vulture", "wallaby", "walrus", "audiobook", "harrypotter", "whale", "wildcat", "wolf", "wolverine", "wombat", "woodcock", "woodpecker", "worm", "automatic", "phone", "technology")
+
+def display_man(wrong_guesses):
+    print("**********")
+    for line in hangman_art[wrong_guesses]:
+        print(line)
+    print("**********")
+
+def display_hint(hint):
+    print(" ".join(hint))
+
+def display_answer(answer):
+    print(" ".join(answer))
+
+def main():
+    answer = random.choice(words)
+    hint = ["_"] * len(answer)
+    wrong_guesses = 0
+    guessed_letters = set()
+    is_running = True
+
+    while is_running:
+        display_man(wrong_guesses)
+        display_hint(hint)
+        guess = input("Enter a letter: ").lower()
+
+        if len(guess) != 1 or not guess.isalpha():
+            print("Invalid input")
+            continue
+
+        if guess in guessed_letters:
+            print(f"{guess} is already guessed")
+            continue
+
+        guessed_letters.add(guess)
+
+        if guess in answer:
+            for i in range(len(answer)):
+                if answer[i] == guess:
+                    hint[i] = guess
+        else:
+            wrong_guesses += 1
+
+        if "_" not in hint:
+            display_man(wrong_guesses)
+            display_answer(answer)
+            print("YOU WIN!")
+            is_running = False
+        elif wrong_guesses >= len(hangman_art) - 1:
+            display_man(wrong_guesses)
+            display_answer(answer)
+            print("YOU LOSE!")
+            is_running = False
+
+if __name__ == "__main__":
+    main()
